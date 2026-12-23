@@ -330,3 +330,18 @@ test("killPort rejects free ports like kill-port's API", async () => {
   assert.deepEqual(result.pids, [])
   assert.deepEqual(result.killed, [])
 })
+
+test('native binary error is explicit about unsupported targets', () => {
+  const modulePath = require.resolve('../native-binary.js')
+  const original = Object.getOwnPropertyDescriptor(process, 'platform')
+  try {
+    Object.defineProperty(process, 'platform', { value: 'freebsd' })
+    delete require.cache[modulePath]
+    const { nativeBinaryError } = require('../native-binary.js')
+    assert.match(nativeBinaryError().message, /does not ship a native binary for freebsd-/)
+    assert.match(nativeBinaryError().message, /linux-arm64-gnu/)
+  } finally {
+    Object.defineProperty(process, 'platform', original)
+    delete require.cache[modulePath]
+  }
+})

@@ -12,7 +12,8 @@ const rootDirectory = path.join(__dirname, '..')
 const packedInstallTargets = new Set([
   'darwin-arm64',
   'darwin-x64',
-  'linux-x64-gnu'
+  'linux-x64-gnu',
+  'linux-arm64-gnu'
 ])
 
 const currentTarget = nativeTargetLabel()

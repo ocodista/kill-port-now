@@ -99,6 +99,7 @@ Current bundled prebuilds:
 - `native/prebuilds/darwin-arm64/`
 - `native/prebuilds/darwin-x64/`
 - `native/prebuilds/linux-x64-gnu/`
+- `native/prebuilds/linux-arm64-gnu/`
 
 Target prebuild names:
 
@@ -142,6 +143,19 @@ docker run --rm --platform linux/amd64 \
     cp native/target/release/kp-rs native/prebuilds/linux-x64-gnu/kp-rs && \
     strip native/prebuilds/linux-x64-gnu/kp-rs && \
     chmod 755 native/prebuilds/linux-x64-gnu/kp-rs'
+```
+
+To refresh Linux arm64 GNU (native on Apple Silicon Docker):
+
+```sh
+mkdir -p native/prebuilds/linux-arm64-gnu
+docker run --rm --platform linux/arm64 \
+  -v "$PWD":/work -w /work rust:1.91.1-slim-bullseye \
+  sh -lc 'export PATH=/usr/local/cargo/bin:$PATH; \
+    CARGO_TARGET_DIR=/tmp/target cargo build --release --manifest-path native/Cargo.toml && \
+    cp /tmp/target/release/kp-rs native/prebuilds/linux-arm64-gnu/kp-rs && \
+    strip native/prebuilds/linux-arm64-gnu/kp-rs && \
+    chmod 755 native/prebuilds/linux-arm64-gnu/kp-rs'
 ```
 
 ## Release

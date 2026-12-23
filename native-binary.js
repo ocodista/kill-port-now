@@ -81,14 +81,27 @@ function nativeTargetLabel() {
   return platformCandidates()[0] ?? `${process.platform}-${process.arch}`
 }
 
+const BUNDLED_TARGETS = ['darwin-arm64', 'darwin-x64', 'linux-x64-gnu', 'linux-arm64-gnu']
+
 function nativeBinaryError() {
+  const target = nativeTargetLabel()
+  if (!BUNDLED_TARGETS.includes(target)) {
+    return new Error(
+      `kill-port-now does not ship a native binary for ${target} yet. ` +
+      `Bundled targets: ${BUNDLED_TARGETS.join(', ')}. ` +
+      'Build from source with `cargo build --release --manifest-path native/Cargo.toml` ' +
+      'or open an issue at https://github.com/ocodista/kill-port-now/issues.'
+    )
+  }
+
   return new Error(
-    `kill-port-now native binary not found for ${nativeTargetLabel()}. ` +
+    `kill-port-now native binary not found for ${target}. ` +
     'Reinstall the package or report a broken release.'
   )
 }
 
 module.exports = {
+  BUNDLED_TARGETS,
   nativeBinaryPath,
   nativeBinaryError,
   nativeTargetLabel
