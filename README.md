@@ -22,6 +22,8 @@ npx kill-port-now 3000
 
 Node.js 18+ is required for the package API.
 
+Bundled native binaries: macOS (arm64, x64) and Linux glibc (x64, arm64). Windows and musl/Alpine are not bundled yet; on those platforms `kp` exits with a clear error and you can build the binary from source (see [docs/development.md](docs/development.md)).
+
 The package does not run `preinstall`, `install`, or `postinstall` scripts. The `kp` launcher selects the bundled native binary at runtime. If a release is missing the native binary for your platform, it fails loudly instead of falling back to shell tools.
 
 ## CLI

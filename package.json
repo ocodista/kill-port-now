@@ -51,7 +51,10 @@
   },
   "os": [
     "darwin",
-    "linux",
-    "win32"
+    "linux"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
   ]
 }
